@@ -139,11 +139,11 @@ OFF par défaut (`--pflash-mode off`).
 - /completion (9864 tokens) : 9864 -> 1883 tokens, draft 1284 ms, préfill
   2.76 s au lieu de ~13.6 s — réponse correcte (needle retrouvé).
 - /v1/chat/completions : 9916 -> 1419 tokens, réponse correcte.
-- Prérequis : `GGML_CUDA_DISABLE_GRAPHS=1` (déjà posé par llama-router.service).
+- Prérequis : `GGML_CUDA_DISABLE_GRAPHS=1` (à configurer via variable d'environnement).
 
 ### models.ini
 Sections [Qwen3.6-think], [Qwen3.6-parallel], [Qwen3.6-27B-*], [Qwen3.8-27B] :
 pflash-mode = auto, pflash-threshold = 32000, pflash-keep-ratio = 0.10,
-pflash-drafter = ~/.llama.cpp/models/drafter/Qwen3.5-0.8B-UD-Q8_K_XL.gguf
+pflash-drafter = <path-to-drafter>/Qwen3.5-0.8B-UD-Q8_K_XL.gguf
 (copié depuis unsloth/Qwen3.5-0.8B-GGUF, 1.19 GB).
-Note : redémarrer llama-router.service pour prendre le nouveau binaire.
+Note : redémarrer le service llama.cpp pour prendre le nouveau binaire.
